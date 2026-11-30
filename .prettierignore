@@ -1,0 +1,8 @@
+node_modules/
+build/
+dist/
+package-lock.json
+server/source/source-runtime.bundle.cjs
+**/*.svg
+mockups/
+

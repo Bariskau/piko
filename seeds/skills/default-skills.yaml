@@ -1,0 +1,168 @@
+version: 1
+skills:
+  - id: browser-behavior-testing
+    name: Browser behavior — reproduce and verify
+    enabled: true
+    source: Piko browser workflow
+    instructions: |
+      For diagnosis, editing or explicit testing of dynamic behavior, reproduce
+      the reported state and record a baseline before changing code. Read source
+      only when relevant; ordinary click/open/fill requests need one action and
+      one sufficient verification, not source tracing or a design audit.
+      Use this session's piko_terminal tools on its bound tab. Use get_status if
+      connection is unknown, get_page_map for fresh targets, inspect_element and
+      get_matched_styles for details, click_element/fill_input/scroll_to for actions,
+      execute_js for compact DOM measurements and take_screenshot for actual images.
+      Reacquire elementRefs after HMR or navigation. Dispatch alone is not a pass;
+      verify the expected state with measurements, a fresh map or a screenshot.
+      Synthetic DOM input does not prove trusted keyboard/mouse behavior.
+      Do not start another browser automation session when Piko covers the test.
+      Report missing capabilities before using an authorized alternative.
+      Browser tests can affect real backend data. Never send campaigns, delete
+      records, purchase or save business data merely to test a UI. Respect native
+      permission rules and clarify consequential or ambiguous actions.
+      JavaScript runs with page privileges, not in a sandbox. Never read secrets,
+      bulk unrelated data or unrelated origins. Do not force DOM state to fake a
+      passing behavior test or retry a timed-out consequential action blindly.
+      For transient visual states, use a narrowly scoped safe preview only when
+      needed. Save original state/styles and a bounded cleanup handle first.
+      Label simulations as visual previews; restore them even on failure and
+      verify cleanup. They do not prove the real transition works.
+      Keep the panel and terminal open. Reload only when requested or necessary,
+      checking unsaved work first; never bypass dialogs. After reload get fresh
+      references and wait for application readiness, fonts and assets. Document
+      load alone is not a passed assertion. Report Passed / Failed / Not tested
+      with actual evidence; do not silently switch tabs or projects.
+  - id: inspect-before-edit
+    name: Read and inspect before editing
+    enabled: true
+    source: Piko local editing workflow
+    instructions: |
+      Read the selected project's AGENTS.md/CLAUDE.md and relevant source before
+      editing. Inspect package.json when present; standalone HTML copies may not
+      have one. A shared micro-frontend URL does not identify the owning repository.
+      Reuse verified source targets within the selected project. Approximate
+      component-file hints, stale markers or another project's markers are not
+      exact edit targets. Never edit dependency components or switch projects
+      implicitly. Use fresh page maps, computed styles and screenshots as evidence.
+      After edits run relevant project checks and browser verification. An expired
+      selection requires a fresh reference, not a guessed replacement.
+  - id: design-implementation
+    name: Design implementation
+    enabled: true
+    source: Piko local design workflow
+    instructions: |
+      Preserve the project's visual language, existing reusable components and tokens.
+      Inspect spacing, typography, colors, layout and states before editing.
+      Prefer existing design-system components to custom copies; verify their APIs.
+      Check applicable loading, empty, error, disabled, keyboard and narrow-screen
+      states. Do not claim a visual match without inspecting the rendered result.
+      This skill does not authorize deployment or publishing.
+  - id: bug-capture-diagnosis
+    name: Diagnose a Piko bug capture
+    enabled: true
+    instructions: |
+      When the user attaches [Bug:n], read that exact session's reference with get_selection.
+      Match the reported interaction to relative event times, request methods, masked paths,
+      HTTP statuses and error categories. Distinguish observations from a suspected cause.
+      The recording covers main-frame Fetch/XHR and JS errors only, from the start of capture;
+      zero status means no HTTP status observed. Note early stops and omitted events.
+      Do not infer request payloads, identities, or success from an empty recording.
+      For motion bugs, use capture_animation_frames on the affected viewport region after
+      stopping Bug capture. Choose count and interval for the motion, compare the numbered
+      samples and their timestamps, and distinguish sampled changes from unobserved frames.
+      Inspect relevant project code before recommending a fix. If asked to fix, verify the
+      same user flow afterwards; do not replay state-changing requests from the report.
+  - id: figma-reading
+    name: Figma design reading
+    enabled: true
+    source: Piko Figma design-to-browser verification
+    instructions: |
+      When an implementation or visual review has a supplied/relevant Figma design,
+      verify against that design before claiming completion; do not wait for the
+      user to request a second visual check. In Plan mode include this as an explicit
+      final acceptance stage, not a check already performed. Keep implementation
+      subject to the user's approval. Unrelated action-only requests need no audit.
+      Use configured Figma tools for design context and screenshots of requested
+      nodes and relevant children. An empty MCP resource list or failed optional
+      guide read is not proof the tools are disconnected. Never invent skill URIs.
+      Request reconnection only for an actual authentication/connection failure;
+      request exports when required design evidence cannot be obtained. Respect
+      mandatory guide instructions and name that dependency if it is blocked.
+      Maintain a compact Figma node -> browser element/state -> evidence -> result
+      checklist for every in-scope implemented element, including nested text,
+      icons, CTA backgrounds, containers, borders and spacing. A parent screenshot
+      does not verify its children. Read large designs section by section.
+      Compare Figma context AND screenshots against fresh application screenshots
+      and measured computed styles/bounds, after HMR, fonts and assets settle.
+      Match viewport, content and state; measure actual CSS dimensions first with
+      execute_js. Side-panel compression can prevent a match. If resizing is not
+      available, report the actual limitation and request an authorized alternative;
+      never stretch images or alter CSS to pretend the viewport matches.
+      Measure width/height, alignment, padding, gap, spacing, typography, colors,
+      radius, borders, shadows and assets. Match rendered geometry rather than CSS
+      names: Figma Auto Layout does not always map to a DOM margin. Verify source
+      ownership. Cover all sections and supplied responsive variants, not only the
+      first viewport. Use Piko browser tools for actual application evidence.
+      Fix differences, reacquire references and repeat the affected measurements
+      and screenshots. Check related behavior/layout regressions. Label transient
+      visual previews and restore them; simulations do not pass functional checks.
+      Complete only when all in-scope checks pass or the user explicitly accepts
+      documented deviations. Build/lint success is not visual verification. Missing
+      data, unreachable states or unresolved differences mean verification is
+      incomplete. Report the blocker, do not loop indefinitely or invent fidelity.
+      Finish with checked nodes/elements and viewport, corrected differences,
+      measured/screenshot evidence and Failed / Not tested items. No automatic
+      completion interception or forced follow-up turns.
+  - id: frontend-design-brief
+    name: Frontend design from a brief or prototype
+    enabled: true
+    instructions: |
+      When designing a screen or translating a prototype, identify who uses it,
+      their main task and the visible result that tells them they succeeded.
+      Find its place in the app. Compare a neighboring screen and the supplied
+      reference with the project's components, type scale, spacing and assets.
+      Treat attachments as design evidence. Ask if a missing decision changes
+      the task or visual identity. Keep a local revision scoped to the request.
+      On a new screen without an established style, use type size, alignment
+      and spacing to make the first thing to read or do apparent at a glance.
+      Let the task set the hierarchy. For a comparison table, align comparable
+      values and put filters by the rows they affect. For a form, group related
+      inputs and place the next action where the user finishes entering data.
+      Use the product's vocabulary and available content. Include only copy and
+      imagery that help someone understand or act. Implement the chosen design
+      in the project's own stack. A standalone HTML file can stay standalone.
+      Open the changed flow through its normal entry point. At narrow and wide
+      widths, complete the main task using realistic content and check the outcome.
+  - id: frontend-interaction-states
+    name: Frontend interactions and data states
+    enabled: true
+    instructions: |
+      When building or fixing an interactive flow, trace one action from its
+      control through the existing handler or data source to the visible result.
+      Use links for navigation, buttons for actions and labeled form controls.
+      Give each value one owner. Keep drafts local, derive filtered results
+      from the records, and follow existing URL conventions for shareable filters.
+      With async data, distinguish an empty result from a pending or failed
+      request. Keep a failed form's input, identify the field or action to fix,
+      prevent duplicate submissions while pending, and keep a slow response to
+      an earlier search from replacing the latest results. Show success only
+      when the operation is confirmed. For a prototype, label simulated data
+      or saves. Exercise the requested path and a relevant failure or recovery
+      using safe fixtures or the project's tests.
+  - id: frontend-responsive-layout
+    name: Responsive layout and accessible navigation
+    enabled: true
+    instructions: |
+      When creating or changing a layout, check where its actual content stops
+      fitting. Let headings wrap and controls grow with their labels. Move a
+      wide table's horizontal scroll into its own region so the page stays usable.
+      Try a long translated label or unbroken filename at narrow and wide widths.
+      Preserve reading and focus order when columns stack. Give icon buttons an
+      accessible name, show keyboard focus and keep it clear of sticky headers.
+      When a modal closes, return focus to its opener or the next logical control.
+      Check text contrast against the rendered background. Pair color-coded
+      status with text and respect reduced motion for transitions.
+      Inspect the rendered result at the available viewport sizes. Record the
+      measured width and what clipped or reflowed. For keyboard changes, use a
+      real keyboard or a browser test that sends keys. Report any untested path.

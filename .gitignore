@@ -1,0 +1,24 @@
+# Dependencies and generated output
+node_modules/
+build/
+dist/
+/coverage/
+.vite/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+
+# Generated adapters for older development services
+server/source/source-runtime.bundle.cjs
+server/source/source-loader.cjs
+server/source/source-preload.cjs
+
+# Local settings, logs and desktop metadata
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

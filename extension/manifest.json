@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Piko",
+  "version": "0.6.1",
+  "description": "Native Claude and Codex terminals with session-scoped browser context.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "debugger",
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Piko",
+    "default_icon": {
+      "16": "piko-16.png",
+      "32": "piko-32.png",
+      "48": "piko-48.png",
+      "128": "piko-128.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-src http://127.0.0.1:*; connect-src ws://127.0.0.1:* http://127.0.0.1:*"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvYJMhVzX64AieWTjqe6O6ufj2DTF4T4NlV/NnvwO7MGSBR1CxSF4+mKW/k/rkkkcVBaFDbk/lrwcPPyL4wF1JNX6oHxLwBM2G72DU9DFfSAxaKPdTPjT7SlMkaCIsULwcnzSYp+IsTPCN/CGAlpOr2UPHv9cSj1svYdKJmNa3IodB4P7GYaJI1s3S2O46r/YsDP5YtmAxdqwFSFOxHqNHJKvsa+ABmPTiMZd0v0UBL4/GCTqXmt2YsdhFWg9dA6fy/HTgvKd5agjlG9e/HQ+wqJo1bOGJZ1mHmWsFC7XJohE+fEcbwp0WNA5pN2gkket1Bbkv56bgUfWYMwswcW44wIDAQAB",
+  "icons": {
+    "16": "piko-16.png",
+    "32": "piko-32.png",
+    "48": "piko-48.png",
+    "128": "piko-128.png"
+  }
+}

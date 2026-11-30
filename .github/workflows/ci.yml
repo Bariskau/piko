@@ -1,0 +1,60 @@
+name: Piko CI
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: macos-15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [typecheck, lint, unit, chrome]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+          cache: npm
+      - run: npm ci
+      - name: Provide synthetic CLI discovery for isolated tests
+        if: matrix.suite == 'unit' || matrix.suite == 'chrome'
+        run: |
+          mkdir -p "$RUNNER_TEMP/providers"
+          for provider in claude codex; do
+            printf '%s\n' '#!/bin/sh' '[ "$1" = "--version" ] || exit 1' 'echo 1.0.0' > "$RUNNER_TEMP/providers/$provider"
+            chmod +x "$RUNNER_TEMP/providers/$provider"
+          done
+          echo "$RUNNER_TEMP/providers" >> "$GITHUB_PATH"
+          echo "PIKO_NEXT_STORAGE=$RUNNER_TEMP/piko-data" >> "$GITHUB_ENV"
+      - if: matrix.suite == 'typecheck'
+        run: npm run typecheck
+      - if: matrix.suite == 'lint'
+        run: npm run lint
+      - if: matrix.suite == 'unit'
+        run: npm test
+      - name: Install Chromium
+        if: matrix.suite == 'chrome'
+        run: npx playwright install chromium
+      - name: Check panel layout, source linking and HTML projects
+        if: matrix.suite == 'chrome'
+        run: npm run test:ui
+      - name: Check reconnection and attachments
+        timeout-minutes: 3
+        if: matrix.suite == 'chrome'
+        run: |
+          npm run test:connection
+          node scripts/attachment-reference-smoke.ts
+      - name: Check bug capture with Claude and Codex
+        if: matrix.suite == 'chrome'
+        run: |
+          node scripts/bug-capture-smoke.ts
+          PIKO_SMOKE_PROVIDER=codex node scripts/bug-capture-smoke.ts
